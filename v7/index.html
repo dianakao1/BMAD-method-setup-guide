@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMad Method V7 setup guide</title>
+<meta name="claude:search" content="A beginner's step-by-step tutorial for Claude users: installing BMad Method V7 with Claude Code, built to keep open in a browser beside the terminal on the same laptop. It has a Mac or Windows switch, copy buttons for every command, a progress checklist, and an annotated, timestamped walkthrough of the "Meet BMad V7" video with stills beside each note.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--card:light-dark(#ffffff,#0c3242);--ink:light-dark(#06222e,#e6f4f8);--soft:light-dark(#3a5560,#a9c4cd);--line:light-dark(#9fbfca,#2f5666);--acc:light-dark(#c2185b,#ff6fa3);--accbg:light-dark(#ffe3ee,#3a1426);--code:light-dark(#06222e,#021821);--codeink:#e6f4f8;--ok:light-dark(#0b6b3a,#6fdc9f);--c1:light-dark(#06222e,#e6f4f8);--c2:light-dark(#6a3fb5,#b79bf0);--c3:light-dark(#0f6d8c,#5cc8ea);--c4:light-dark(#b35c00,#ffae55);--c5:light-dark(#0b6b3a,#6fdc9f);--c6:light-dark(#c2185b,#ff6fa3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 "Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Archivo,"Atkinson Hyperlegible Next",system-ui,sans-serif;line-height:1.1;font-weight:700;margin:0 0 .5em}
+h2{font-size:clamp(1.6rem,5vw,2.2rem)}h3{font-size:1.2rem}
+a{color:var(--ink);text-decoration-thickness:2px;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font:.95em/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+:not(pre)>code{font-weight:600;background:light-dark(rgb(6 34 46/.08),rgb(230 244 248/.14));border:1px solid light-dark(rgb(6 34 46/.28),rgb(230 244 248/.35));border-radius:6px;padding:.05em .4em;white-space:nowrap}
+@media(max-width:600px){:not(pre)>code{white-space:normal}}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button,.btn{font:inherit;font-weight:600;min-height:44px;min-width:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+section.band{padding:48px 0!important}
+section.band:nth-of-type(even){background:light-dark(#eaf6fa,#082a37)}
+nav.toc a[aria-current="true"]{background:var(--card);box-shadow:inset 0 -3px 0 var(--acc)}
+.need li,.doors li,.party li,.cs-card,ol.steps>li,.route li{transition:transform .15s,box-shadow .15s}
+.need li:hover,.doors li:hover,.party li:hover,.cs-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgb(6 34 46/.12)}
+ol.steps>li:has(input[data-step]:checked){border-color:var(--ok)}
+ol.steps>li:has(input[data-step]:checked) h3::before{background:var(--ok);content:"✓"}
+.vlist>li:first-child{border-top:0}
+footer{border-top:2px solid var(--line)}
+</style>
+</head>
+<body>
+<a class="sr skip" href="#main">Skip to main content</a>
+<button type="button" class="hamb" id="hamb" aria-controls="drawer" aria-expanded="false"><span class="hb" aria-hidden="true"><i></i><i></i><i></i></span><span class="hamb-l">Menu</span></button>
+<div class="drbg" id="drbg" hidden></div>
+<div id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-h" hidden>
+ <div class="dr-top"><p id="drawer-h">Jump to a section</p><button type="button" id="drclose" aria-label="Close menu">✕</button></div>
+ <nav aria-label="All sections">
+  <ul>
+   <li><a href="#top">Top of the page</a></li>
+   <li><a href="#before">Before you start</a></li>
+   <li><a href="#setup">Setup steps</a></li>
+   <li><a href="#project">Your first project</a></li><li class="sub"><a href="#doors-h">Pick the right door</a></li>
+   <li><a href="#agents">Agents &amp; commands</a></li>
+   <li class="sub"><a href="#team-h">Meet the team</a></li>
+   <li class="sub"><a href="#party-h">Party mode</a></li>
+   <li class="sub"><a href="#order">Suggested order</a></li>
+   <li class="sub"><a href="#cs-h">Cheat sheet</a></li>
+   <li><a href="#video">The video, annotated</a></li>
+   <li><a href="#help">Help</a></li>
+   <li class="sub"><a href="#gloss-h">Words you'll hear</a></li>
+  </ul>
+  <p class="dr-other"><a href="../v6/">Switch to the v6 guide</a></p>
+ </nav>
+</div>
+
+<style>
+.skip:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;clip:auto;z-index:20;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:10px}
+header.hero{background:linear-gradient(135deg,light-dark(#063a46,#c9eef0) 0%,light-dark(#0a5e6b,#aee3e6) 55%,light-dark(#0d7a84,#93d8dc) 100%);color:light-dark(#f2fbfc,#04262d);padding:28px 0 24px}
+.hero h1{font-size:clamp(2rem,8vw,3.2rem);margin-bottom:.35em}
+.hero p{max-width:62ch;margin:.4em 0;font-size:1.05rem}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
+.hero .meta li{border:1.5px solid currentColor;border-radius:999px;padding:4px 12px;font-size:.9rem}
+.hero .meta li.date{border:0;border-radius:0;padding:4px 0 4px 12px;border-left:2px solid currentColor;font-style:italic;font-weight:400;align-self:center}
+.crew{margin:22px 0 4px}
+.crew-t{font-weight:700;margin:0 0 8px}
+.crew-hint{font-weight:400;font-size:.88rem;opacity:.9;margin-left:6px}
+.crew ul{display:flex;flex-wrap:wrap;gap:10px 14px;list-style:none;margin:0;padding:0}
+.crew .av{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--bg);font-size:1.6rem;border:3px solid var(--c);margin-bottom:4px;transition:transform .2s}
+.vidcard{margin:18px 0 0;border:2px solid currentColor;border-radius:12px;padding:12px 16px;max-width:720px}
+.vidcard p{margin:2px 0}
+.vidcard .vk{font-size:.85rem;opacity:.85;font-weight:600}
+.vidcard .vt{font:700 1.1rem/1.3 Archivo,sans-serif}
+.vidcard a{color:inherit}
+.vidcard .vm{font-size:.9rem}
+.vidcard .vo{margin-top:8px;font-size:.95rem}
+.crewm{position:relative}
+.crewb{all:unset;box-sizing:border-box;display:grid;justify-items:center;text-align:center;width:76px;min-height:44px;cursor:pointer;border-radius:10px;padding:2px 0;font-size:.8rem;line-height:1.2;color:inherit}
+.crewb:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.crewb b{font-size:.9rem}
+.crewm:hover .av,.crewb:focus-visible .av{transform:translateY(-3px) rotate(-6deg)}
+.fly{position:absolute;left:50%;top:100%;transform:translateX(-50%);z-index:20;width:240px;max-width:80vw;background:var(--bg);color:var(--ink);border:2px solid var(--c);border-radius:12px;padding:10px 12px;font-size:.88rem;line-height:1.45;text-align:left;box-shadow:0 8px 22px rgb(0 0 0/.3);visibility:hidden;opacity:0;transition:opacity .15s}
+.fly::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.fly p{margin:0 0 4px;font-weight:700}
+.fly ul{margin:0;padding-left:1.1em}
+.crewm:hover .fly,.crewm:focus-within .fly,.crewm.open .fly{visibility:visible;opacity:1}
+.crewm.hush .fly{visibility:hidden!important;opacity:0!important}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 0;padding:0;list-style:none;counter-reset:f}
+.flow li{flex:1 1 140px;background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:.9rem;line-height:1.3;counter-increment:f}
+.flow li b{display:block;font-family:Archivo,sans-serif;font-size:1rem}
+.flow li::before{content:"Step " counter(f);display:block;font-size:.8rem;color:var(--soft)}
+</style>
+<header class="hero" id="top" tabindex="-1">
+ <div class="wrap">
+  <h1>Set up BMad Method V7, step by step</h1>
+  <p><strong>Install <span data-acr="BMad">BMad</span> V7 in Claude Code, then let its team of AI coaches help you plan and build your first project.</strong></p>
+  <p>A beginner's guide for Claude users. Keep it open in your browser and work through each step on the same computer.</p>
+  <div class="vidcard">
+   <p class="vk">This guide follows</p>
+   <p class="vt"><a href="https://www.youtube.com/watch?v=uSJDBV_ubnw">AI Shouldn't Replace Your Brain. Meet BMad V7.</a></p>
+   <p class="vm">BMad Code · 11 Dec 2026 · 16 min · BMad version 7</p>
+   <p class="vo">Using BMad version 6? <a href="../v6/">Go to the v6 guide</a>, which follows the BMad-Method Masterclass video.</p>
+  </div>
+  <ul class="meta" aria-label="At a glance">
+   <li>About 45 minutes to set up</li><li>Mac or Windows computer</li><li class="date">Last checked <time datetime="2026-12-14">14 Dec 2026</time></li>
+  </ul>
+  <div class="crew">
+   <p class="crew-t">Meet your new team <span aria-hidden="true">👋</span> <span class="crew-hint">Hover, tab to or tap anyone to see what they do best.</span></p>
+   <ul aria-label="Your BMad team">
+    <li class="crewm" style="--c:var(--c6)"><button type="button" class="crewb" aria-describedby="fly-bmad" aria-expanded="false"><span class="av" aria-hidden="true">🛎️</span><b>BMad</b>Chief of Staff</button><div class="fly" id="fly-bmad" role="tooltip"><p class="fly-h">The BMad agent, your Chief of Staff, is best at:</p><ul><li>Pointing you to the right coach</li><li>Setting up, updating and migrating BMad</li><li>Giving you a guided tour</li></ul></div></li>
+    <li class="crewm" style="--c:var(--c2)"><button type="button" class="crewb" aria-describedby="fly-mary" aria-expanded="false"><span class="av" aria-hidden="true">🔍</span><b>Mary</b>Analyst</button><div class="fly" id="fly-mary" role="tooltip"><p class="fly-h">Mary, the analyst, is best at:</p><ul><li>Stress-testing ideas before you build</li><li>Brainstorming and research</li><li>Writing a product brief</li></ul></div></li>
+    <li class="crewm" style="--c:var(--c3)"><button type="button" class="crewb" aria-describedby="fly-john" aria-expanded="false"><span class="av" aria-hidden="true">📋</span><b>John</b>Product</button><div class="fly" id="fly-john" role="tooltip"><p class="fly-h">John, the product manager, is best at:</p><ul><li>Cutting a wish list down to what matters</li><li>Writing the requirements (PRD)</li><li>Setting rules the system must never break</li></ul></div></li>
+    <li class="crewm" style="--c:var(--c3)"><button type="button" class="crewb" aria-describedby="fly-sally" aria-expanded="false"><span class="av" aria-hidden="true">🎨</span><b>Sally</b>Design</button><div class="fly" id="fly-sally" role="tooltip"><p class="fly-h">Sally, the user experience designer, is best at:</p><ul><li>Brand and visual direction</li><li>Planning every screen and state</li><li>Making live HTML mockups</li></ul></div></li>
+    <li class="crewm" style="--c:var(--c3)"><button type="button" class="crewb" aria-describedby="fly-winston" aria-expanded="false"><span class="av" aria-hidden="true">🏗️</span><b>Winston</b>Architect</button><div class="fly" id="fly-winston" role="tooltip"><p class="fly-h">Winston, the architect, is best at:</p><ul><li>Choosing dependable technology</li><li>Checking existing code is ready for AI agents</li><li>Explaining every trade-off</li></ul></div></li>
+    <li class="crewm" style="--c:var(--c4)"><button type="button" class="crewb" aria-describedby="fly-sofia" aria-expanded="false"><span class="av" aria-hidden="true">🗂️</span><b>Sofia</b>Owner</button><div class="fly" id="fly-sofia" role="tooltip"><p class="fly-h">Sofia, the product owner, is best at:</p><ul><li>Planning epics and stories just in time</li><li>Syncing work with tools like GitHub Issues or Jira</li><li>Handling changes of direction</li></ul></div></li>
+    <li class="crewm" style="--c:var(--c5)"><button type="button" class="crewb" aria-describedby="fly-amelia" aria-expanded="false"><span class="av" aria-hidden="true">🛠️</span><b>Amelia</b>Developer</button><div class="fly" id="fly-amelia" role="tooltip"><p class="fly-h">Amelia, the developer, is best at:</p><ul><li>Building one story at a time</li><li>Running tests and code reviews</li><li>Pausing for your approval before anything is done</li></ul></div></li>
+   </ul>
+  </div>
+  <ol class="flow" aria-label="The whole journey">
+   <li><b>Get ready</b>Check your computer and Claude account</li>
+   <li><b>Install tools</b>Node.js, Git, uv, Claude Code</li>
+   <li><b>Install BMad V7</b>One command, then setup</li>
+   <li><b>First project</b>Brainstorm → plan → build</li>
+  </ol>
+ </div>
+</header>
+
+<style>
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.toc ul{display:flex;gap:4px;margin:0;padding:6px 16px;list-style:none;max-width:1000px;margin-inline:auto}
+nav.toc a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;white-space:nowrap;text-decoration:none;font-weight:600}
+nav.toc a:hover{background:var(--card)}
+@media(max-width:899px){nav.toc{position:static}}
+@media(max-width:600px){nav.toc ul{flex-wrap:wrap}nav.toc a{padding:0 10px}}
+</style>
+<nav class="toc" aria-label="Sections">
+ <ul>
+  <li><a href="#before">Before you start</a></li>
+  <li><a href="#setup">Setup steps</a></li>
+  <li><a href="#project">First project</a></li>
+  <li><a href="#agents">Agents &amp; commands</a></li>
+  <li><a href="#video">Video, annotated</a></li>
+  <li><a href="#help">Help</a></li>
+ </ul>
+</nav>
+
+<main id="main" tabindex="-1">
+<style>
+section.band{padding:36px 0;border-bottom:2px solid var(--line)}
+.lede{font-size:1.1rem;max-width:65ch}
+.note{background:var(--accbg);border-left:6px solid var(--acc);border-radius:10px;padding:14px 16px;margin:16px 0;max-width:70ch}
+.note h3{font-size:1.05rem;margin-bottom:.3em}
+.note p{margin:.3em 0}
+.need{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;padding:0;list-style:none;margin:16px 0}
+.need li{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px 16px}
+.need b{display:block;font-family:Archivo,sans-serif;font-size:1.05rem}
+</style>
+<section class="band" id="before" aria-labelledby="before-h">
+ <div class="wrap">
+  <h2 id="before-h">Before you start</h2>
+  <p class="lede">BMad turns Claude Code into a coached software team. A Chief of Staff (the BMad agent) points you to specialist coaches who challenge your idea, plan it and build it with you, so you stay in charge and the AI stays on track. It's free and open source. Here's what you need.</p>
+  <ul class="need">
+   <li><b>A computer</b>A Mac with macOS 13 or newer, or a PC with Windows 10 (version 1809) or newer.</li>
+   <li><b>A Claude account</b>These instructions only work for Claude users.</li>
+   <li><b>An internet connection</b>Every install step downloads something.</li>
+   <li><b>No coding experience needed</b>You'll copy and paste commands. Each step tells you what you should see.</li>
+  </ul>
+  <div class="note" role="note" aria-labelledby="tool-h">
+   <h3 id="tool-h">This guide is for Claude users</h3>
+   <p>Every step uses Claude Code, the coding version of Claude. The video says V7 also works in dozens of other coding tools, such as Cursor and Codex, but this guide only covers Claude Code.</p>
+  </div>
+  <div class="note" role="note" aria-labelledby="ver-h">
+   <h3 id="ver-h"><span aria-hidden="true">✨</span> About the video</h3>
+   <p>The V7 video is a 16-minute animated tour, not a click-by-click install. So the setup steps here come from BMad's official documentation, checked on 14 December 2026, when the latest release was 7.2.1. The annotated video notes at the end follow the tour itself.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+fieldset.os{border:2px solid var(--line);border-radius:12px;padding:12px 16px;margin:16px 0;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:var(--card)}
+fieldset.os legend{font-weight:700;padding:0 6px}
+fieldset.os label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:10px;cursor:pointer;font-weight:600}
+fieldset.os input{width:22px;height:22px;accent-color:var(--acc)}
+fieldset.os label:has(input:checked){border-color:var(--ink);background:var(--bg)}
+.progress{margin:12px 0 4px;font-weight:600}
+.bar{height:12px;border-radius:99px;background:var(--card);border:2px solid var(--line);overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--acc)}
+:root[data-os=mac] [data-os=win],:root[data-os=win] [data-os=mac]{display:none}
+ol.steps{list-style:none;padding:0;margin:20px 0;counter-reset:s}
+ol.steps>li{counter-increment:s;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px 16px;margin:0 0 14px}
+ol.steps>li h3{display:flex;gap:10px;align-items:baseline}
+ol.steps>li h3::before{content:counter(s);flex:none;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--ink);color:var(--bg);font-size:1rem}
+.steps p,.steps ul{max-width:68ch}
+.steps .see{border-left:4px solid var(--ok);padding:4px 0 4px 12px;margin:10px 0}
+.steps .see b{color:var(--ok)}
+details.fix{margin:10px 0;border:2px solid var(--line);border-radius:10px}
+details.fix summary{cursor:pointer;min-height:44px;padding:10px 12px;font-weight:600;list-style-position:outside;margin-left:1.2em}
+details.fix>div{padding:0 14px 10px}
+.cmd{display:flex;align-items:stretch;gap:8px;margin:10px 0;background:var(--code);color:var(--codeink);border-radius:10px;padding:6px 6px 6px 14px}
+.cmd pre{margin:0;flex:1;align-self:center;padding:6px 0;white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible}
+.cmd code{color:var(--codeink)}
+.cmd button{background:var(--codeink);color:#06222e;border-color:var(--codeink);flex:none}
+.cmd .where{display:block;user-select:none;font:600 .78rem"Atkinson Hyperlegible Next",sans-serif;color:#a9c4cd;margin-bottom:2px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(var(--r))}}
+.done input:checked+span{color:var(--ok)}
+.done{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;font-weight:600;cursor:pointer}
+.done input{width:24px;height:24px;accent-color:var(--ok)}
+.changed{border:2px dashed var(--acc);border-radius:10px;padding:10px 14px;margin:10px 0}
+.changed b{color:var(--acc)}
+kbd{font:600 .9em ui-monospace,Menlo,monospace;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 6px;background:var(--bg)}
+</style>
+<section class="band" id="setup" aria-labelledby="setup-h">
+ <div class="wrap">
+  <h2 id="setup-h">Setup steps</h2>
+  <p class="lede">Nine steps, about 45 minutes. Tick each step off as you go. Your progress is saved in this browser.</p>
+  <fieldset class="os">
+   <legend>Which computer are you using?</legend>
+   <label><input type="radio" name="os" value="mac" checked> Mac</label>
+   <label><input type="radio" name="os" value="win"> Windows</label>
+  </fieldset>
+  <p class="progress" id="prog" aria-live="polite">0 of 9 steps done</p>
+  <div class="bar" aria-hidden="true"><span id="progbar"></span></div>
+  <p><button type="button" class="ghost" id="reset">Start the checklist over</button></p>
+  <p class="sr" id="live" aria-live="polite"></p>
+
+  <ol class="steps" id="steps">
+   <li id="s1">
+    <h3>Open the terminal</h3>
+    <p>The terminal is a window where you type commands. Every command in this guide goes there unless it says otherwise.</p>
+    <p data-os="mac">Press <kbd>⌘ Command</kbd> + <kbd>Space</kbd>, type <strong>Terminal</strong>, then press <kbd>Return</kbd>.</p>
+    <p data-os="win">Click Start, type <strong>PowerShell</strong>, then press <kbd>Enter</kbd>. You don't need to run it as administrator.</p>
+    <p class="see"><b><span aria-hidden="true">👀</span> You should see:</b> a mostly empty window with a blinking cursor.</p>
+    <p><strong>How to run a command from this guide:</strong></p>
+    <ol>
+     <li>Click <strong>Copy</strong> next to the command.</li>
+     <li>Switch to the terminal: <span data-os="mac">press <kbd>⌘ Command</kbd> + <kbd>Tab</kbd></span><span data-os="win">press <kbd>Alt</kbd> + <kbd>Tab</kbd></span>, or click its window.</li>
+     <li>Paste: <span data-os="mac">press <kbd>⌘ Command</kbd> + <kbd>V</kbd></span><span data-os="win">right-click in the window, or press <kbd>Ctrl</kbd> + <kbd>V</kbd></span>.</li>
+     <li>Press <span data-os="mac"><kbd>Return</kbd></span><span data-os="win"><kbd>Enter</kbd></span> to run it.</li>
+    </ol>
+    <p>Tip: put this guide and the terminal side by side so you can see both at once.</p>
+    <label class="done"><input type="checkbox" data-step> <span>I've done this step</span></label>
+   </li>
+
+   <li id="s2">
+    <h3>Install Node.js</h3>
+    <p>Node.js runs the BMad installer. You need version 22 or newer.</p>
+    <ol>
+     <li>Go to <a href="https://nodejs.org">nodejs.org</a> on your computer.</li>
+     <li>Download the version marked <strong>LTS</strong> and run the installer, accepting the defaults.</li>
+     <li>Close the terminal and open a new one, then check it worked:</li>
+    </ol>
+    <div class="cmd"><pre><code>node --version</code></pre><button type="button" data-copy>Copy</button></div>
+    <p class="see"><b><span aria-hidden="true">👀</span> You should see:</b> a version number starting with <code>v22</code> or higher, such as <code>v24.11.0</code>.</p>
+    <details class="fix"><summary>If it doesn't work</summary><div><p>If it says the command wasn't found, close every terminal window, open a new one and try again. If the number is lower than 22, install the LTS version again from nodejs.org.</p></div></details>
+    <label class="done"><input type="checkbox" data-step> <span>I've done this step</span></label>
+   </li>
+
+   <li id="s3">
+    <h3>Install Git and tell it your name</h3>
+    <p>Git keeps a history of your project. BMad expects your project to use it.</p>
+    <p data-os="mac">Type this command. If Git isn't installed yet, your Mac offers to install it ("command line developer tools"). Click <strong>Install</strong>, wait for it to finish, then run the command again.</p>
+    <p data-os="win">Download <strong>Git for Windows</strong> from <a href="https://git-scm.com/downloads/win">git-scm.com/downloads/win</a> and install it with the default options. Then open a new PowerShell window and type:</p>
+    <div class="cmd"><pre><code>git --version</code></pre><button type="button" data-copy>Copy</button></div>
+    <p class="see"><b><span aria-hidden="true">👀</span> You should see:</b> something like <code>git version 2.47.1</code>.</p>
+    <p>Now tell Git who you are. Replace the name and email with your own, keeping the quote marks:</p>
+    <div class="cmd"><pre><code>git config --global user.name "Your Name"</code></pre><button type="button" data-copy>Copy</button></div>
+    <div class="cmd"><pre><code>git config --global user.email "you@example.com"</code></pre><button type="button" data-copy>Copy</button></div>
+    <p class="see"><b><span aria-hidden="true">👀</span> You should see:</b> nothing. No message means it worked.</p>
+    <label class="done"><input type="checkbox" data-step> <span>I've done this step</span></label>
+   </li>
+
+   <li id="s4">
+    <h3>Install uv</h3>
+    <p>uv is a small tool BMad needs to run its helper scripts.</p>
+    <div class="cmd" data-os="mac"><pre><code>curl -LsSf https://astral.sh/uv/install.sh | sh</code></pre><button type="button" data-copy>Copy</button></div>
+    <div class="cmd" data-os="win"><pre><code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code></pre><button type="button" data-copy>Copy</button></div>
+    <p>Close the terminal, open a new one and check:</p>
+    <div class="cmd"><pre><code>uv --version</code></pre><button type="button" data-copy>Copy</button></div>
+    <p class="see"><b><span aria-hidden="true">👀</span> You should see:</b> <code>uv</code> followed by a version number.</p>
+    <label class="done"><input type="checkbox" data-step> <span>I've done this step</span></label>
+   </li>
+
+   <li id="s5">
+    <h3>Install Claude Code and sign in</h3>
+    <p>Claude Code is the AI assistant the BMad agents run inside.</p>
+    <div class="cmd" data-os="mac"><pre><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre><button type="button" data-copy>Copy</button></div>
+    <div class="cmd" data-os="win"><pre><code>irm https://claude.ai/install.ps1 | iex</code></pre><button type="button" data-copy>Copy</button></div>
+    <p>The installer shows no progress while it downloads, so give it a minute. Then open a new terminal window and check:</p>
+    <div class="cmd"><pre><code>claude --version</code></pre><button type="button" data-copy>Copy</button></div>
+    <p class="see"><b><span aria-hidden="true">👀</span> You should see:</b> a version number followed by <code>(Claude Code)</code>.</p>
+    <p>The first time you start Claude Code (in step 8), it opens your web browser so you can sign in to your Claude account.</p>
+    <details class="fix"><summary>If it doesn't work</summary><div>
+     <p>If it says <code>claude</code> isn't found, close all terminal windows and open a new one. If it still fails, see <a href="https://code.claude.com/docs/en/troubleshoot-install">Claude Code's install troubleshooting page</a>.</p>
+     <p data-os="win">If you see <code>'irm' is not recognized</code>, you're in Command Prompt rather than PowerShell. Open PowerShell instead.</p>
+    </div></details>
+    <label class="done"><input type="checkbox" data-step> <span>I've done this step</span></label>
+   </li>
+
+   <li id="s6">
+    <h3>Make a folder for your project</h3>
+    <p>This creates a folder called <code>simple-todo</code> (the same practice project as the older BMad Masterclass video) in your home folder, moves into it, and starts Git's history. Run these one at a time:</p>
+    <div class="cmd"><pre><code>mkdir simple-todo</code></pre><button type="button" data-copy>Copy</button></div>
+    <div class="cmd"><pre><code>cd simple-todo</code></pre><button type="button" data-copy>Copy</button></div>
+    <div class="cmd"><pre><code>git init</code></pre><button type="button" data-copy>Copy</button></div>
+    <div class="cmd"><pre><code>git commit --allow-empty -m "first commit"</code></pre><button type="button" data-copy>Copy</button></div>
+    <p class="see"><b><span aria-hidden="true">👀</span> You should see:</b> "Initialized empty Git repository…", then a line mentioning <code>first commit</code>.</p>
+    <details class="fix"><summary>If it doesn't work</summary><div><p>"Please tell me who you are" means Git doesn't know your name yet. Go back to step 3 and run the two <code>git config</code> commands.</p></div></details>
+    <label class="done"><input type="checkbox" data-step> <span>I've done this step</span></label>
+   </li>
+
+   <li id="s7">
+    <h3>Install BMad into the folder</h3>
+    <p>Make sure you're still in the <code>simple-todo</code> folder, then run:</p>
+    <div class="cmd"><pre><code>npx bmad-method</code></pre><button type="button" data-copy>Copy</button></div>
+    <p>If it asks "Ok to proceed? (y)", type <kbd>y</kbd> and press <kbd>Enter</kbd>. This is the same command the video shows at the end. An installer then asks you some questions:</p>
+    <ul>
+     <li><strong>Where to install:</strong> accept the current folder.</li>
+     <li><strong>Which modules:</strong> keep the default selection, which includes the core BMad Method.</li>
+     <li><strong>Which coding tools:</strong> make sure <strong>Claude Code</strong> is ticked. In most installer lists you move with the arrow keys and press <kbd>Space</kbd> to tick. Then press <kbd>Enter</kbd>.</li>
+    </ul>
+    <div class="note" role="note"><p><strong>The most common mistake:</strong> highlighting Claude Code and pressing <kbd>Enter</kbd> without pressing <kbd>Space</kbd> first. Nothing gets installed for it. The older BMad Masterclass video warns about this too.</p></div>
+    <p class="see"><b><span aria-hidden="true">👀</span> You should see:</b> a message that the installation is complete.</p>
+    <details class="fix"><summary>If it doesn't work</summary><div>
+     <p>If <code>npx</code> isn't found, Node.js isn't installed properly: go back to step 2.</p>
+          <p>If you're not sure you ticked Claude Code, just run the command again and tick it this time.</p>
+    </div></details>
+    
+    <label class="done"><input type="checkbox" data-step> <span>I've done this step</span></label>
+   </li>
+
+   <li id="s8">
+    <h3>Start Claude Code</h3>
+    <p>In the same terminal, still in <code>simple-todo</code>, type:</p>
+    <div class="cmd"><pre><code>claude</code></pre><button type="button" data-copy>Copy</button></div>
+    <p>The first time, sign in through the browser window that opens. If Claude Code asks whether you trust this folder, choose <strong>Yes</strong>.</p>
+    <p class="see"><b><span aria-hidden="true">👀</span> You should see:</b> a "Welcome to Claude Code" box and a <code>&gt;</code> prompt where you can type messages.</p>
+    <p>From now on, you're typing into <strong>Claude Code's chat</strong>, not the plain terminal. To leave Claude Code later, type <code>/exit</code>.</p>
+    <details class="fix"><summary>If it doesn't work</summary><div><p>If sign-in fails or says Claude Code isn't included, check that you're signed in with your Claude account. If the browser didn't open, Claude Code shows a link you can open yourself.</p></div></details>
+    <label class="done"><input type="checkbox" data-step> <span>I've done this step</span></label>
+   </li>
+
+   <li id="s9">
+    <h3>Run BMad setup and check it</h3>
+    <p>In Claude Code's chat, type:</p>
+    <div class="cmd"><pre><span class="where">In Claude Code</span><code>/bmad setup</code></pre><button type="button" data-copy="/bmad setup">Copy</button></div>
+    <p>It shows a summary of settings with sensible defaults. Accept them. Claude Code may ask permission before it runs a command or creates files. Read each request and approve it.</p>
+    <p>Then check everything is working:</p>
+    <div class="cmd"><pre><span class="where">In Claude Code</span><code>/bmad status</code></pre><button type="button" data-copy="/bmad status">Copy</button></div>
+    <p class="see"><b><span aria-hidden="true">👀</span> You should see:</b> a status summary of your BMad installation. You're set up.</p>
+    <p><strong>Optional extra:</strong> run <code>/bmad-project-context</code> to create a project notes file (<code>AGENTS.md</code>) that all agents read. It's most useful once your project has some code in it.</p>
+    <p><strong>Take the tour:</strong> type <code>Hey BMad, give me the tour</code>. The BMad agent shows you your installed coaches and tools, as the video suggests for your first five minutes.</p>
+    <div class="changed"><b>Good to know:</b> Settings go in a <code>_bmad</code> folder and your planning documents in <code>_bmad-output</code>. You can talk to BMad as <code>/bmad</code> or in plain English, starting with "Hey BMad".</div>
+    <label class="done"><input type="checkbox" data-step> <span>I've done this step</span></label>
+   </li>
+  </ol>
+  <p id="alldone" class="note" hidden><strong>You're set up! Your AI team is ready.</strong> Next, <a href="#project">try your first project</a>.</p>
+ </div>
+</section>
+
+<style>
+.route{display:grid;gap:12px;margin:16px 0;padding:0;list-style:none;counter-reset:r}
+.route li{counter-increment:r;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.route li::before{content:counter(r);grid-row:span 3;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--acc);color:#fff;font-weight:700}
+.route h3{margin:0;font-size:1.1rem}
+.route p{margin:0}
+.route .cmd{margin:6px 0 0}
+.who{color:var(--soft);font-size:.95rem}
+.vid{font-size:.95rem}
+</style>
+<section class="band" id="project" aria-labelledby="proj-h">
+ <div class="wrap">
+  <h2 id="proj-h">Your first project</h2>
+  <p class="lede">Plan and build a small to-do app with BMad's coaches, meeting them in the order the video introduces them. Type each command into Claude Code's chat.</p>
+  <h3 id="doors-h">First, pick the right door</h3>
+  <p>The video's big idea: match the amount of process to the risk of the task.</p>
+  <ul class="doors" aria-labelledby="doors-h">
+   <li><b><span aria-hidden="true">✏️</span> Tiny change</b>Fixing a typo or renaming a button? Just ask Claude Code. No BMad needed.</li>
+   <li><b><span aria-hidden="true">🔧</span> Small, clear change</b>A bug fix, a small addition or a prototype? Go straight to <code>/bmad-build</code> with Amelia, the developer.</li>
+   <li><b><span aria-hidden="true">🏛️</span> Big or unclear idea</b>Planning a product, a design or something critical? Work through the coaches below.</li>
+  </ul>
+  <div class="note" role="note">
+   <h3><span aria-hidden="true">🧠</span> The two habits that matter most</h3>
+   <p><strong>Start a fresh chat after each finished document.</strong> Type <code>/clear</code>. The agents read the saved files, so nothing is lost, and the AI stays focused.</p>
+   <p><strong>Not sure what to do next?</strong> Type <code>/bmad What's next?</code> and BMad tells you which agent to use.</p>
+  </div>
+  <ol class="route" id="route"></ol>
+  <details class="fix">
+   <summary><span aria-hidden="true">⚡</span> Want the quickest possible first try?</summary>
+   <div>
+    <p>Skip the planning and ask BMad's builder to make something small straight away. It asks you a few questions, shows a plan for you to approve, then writes and checks the code:</p>
+    <div class="cmd"><pre><span class="where">In Claude Code</span><code>/bmad-build make a simple to-do list app that runs in the terminal</code></pre><button type="button" data-copy="/bmad-build make a simple to-do list app that runs in the terminal">Copy</button></div>
+   </div>
+  </details>
+ </div>
+</section>
+
+
+<style>
+.doors{list-style:none;padding:0;margin:12px 0 20px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.doors li{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px}
+.doors b{display:block;font-family:Archivo,sans-serif;margin-bottom:4px}
+.stages{list-style:none;padding:0;margin:20px 0;display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.stages{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}}
+.stages>li{position:relative;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px}
+.stages>li:not(:last-child)::after{content:"↓"/"";position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);font:700 1.3rem/1"Atkinson Hyperlegible Next",sans-serif;color:var(--acc)}
+@media(min-width:900px){.stages>li:not(:last-child)::after{content:"→"/"";left:auto;right:-20px;bottom:auto;top:40px;transform:none}}
+.stages h3{font-size:1.05rem;margin:0 0 8px}
+.stages .stg{display:block;font-size:.8rem;color:var(--soft);font-weight:600}
+.agent{border-top:2px solid var(--line);padding:10px 0 4px}
+.agent b{display:block;font-family:Archivo,sans-serif;font-size:1rem}
+.agent ul{margin:4px 0 6px;padding-left:1.1em;font-size:.92rem}
+.agent p{margin:0;font-size:.92rem}
+.agent code{white-space:normal;overflow-wrap:anywhere}
+.abw{position:relative;display:inline}
+.ab{all:unset;cursor:pointer;font-weight:inherit;border-bottom:2px dotted currentColor;padding:0 1px;border-radius:2px}
+.ab:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.abtip{position:absolute;left:0;top:calc(100% + 6px);z-index:15;width:max-content;max-width:min(300px,80vw);background:var(--ink);color:var(--bg);font:400 .9rem/1.45"Atkinson Hyperlegible Next",sans-serif;padding:10px 12px;border-radius:10px;box-shadow:0 6px 18px rgb(0 0 0/.25);white-space:normal;text-align:left;font-style:normal}
+.abtip a{color:inherit;font-weight:600}
+.abtip b{font-weight:700}
+.atag{white-space:nowrap}
+.atag b{font-family:Archivo,sans-serif;font-weight:700;color:var(--acc)}
+.atag i{font-style:normal;font-weight:600;background:var(--accbg);padding:0 .3em;border-radius:4px}
+@media(max-width:600px){.atag{white-space:normal}}
+.always{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin:28px 0 8px}
+.always>div{background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 16px}
+.always b{display:block;font-family:Archivo,sans-serif;font-size:1.05rem}
+.always code{color:var(--ink);background:var(--bg);border-color:transparent;white-space:normal;overflow-wrap:anywhere}
+.always p{margin:.35em 0 0}
+ol.ops{list-style:none;padding:0;margin:16px 0;counter-reset:o}
+ol.ops>li{counter-increment:o;display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:2px 10px;padding:12px 0;border-top:2px solid var(--line)}
+ol.ops>li::before{content:counter(o);grid-row:span 3;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700}
+ol.ops .freq{display:inline-block;font-size:.82rem;font-weight:700;border:1.5px solid var(--acc);color:var(--acc);border-radius:999px;padding:0 10px;margin:4px 0 0 6px;white-space:normal;max-width:100%}
+ol.ops p{margin:0}
+ol.ops .freq.opt{border-style:dashed;border-color:var(--soft);color:var(--soft)}
+.party{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.party li{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px}
+.party li>span[aria-hidden]{display:block;font-size:1.6rem;line-height:1;margin-bottom:6px}
+.party-lede{max-width:70ch}
+.party code{white-space:normal;overflow-wrap:anywhere}
+.cs-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:36px}
+.cs-head h3{margin:0;font-size:1.3rem}
+.cs-tools{display:flex;flex-wrap:wrap;gap:8px}
+.cs-note{color:var(--soft);font-size:.92rem;margin:8px 0 14px}
+.cs-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.cs-card{background:var(--card);border:2px solid var(--line);border-top:8px solid var(--c);border-radius:0;padding:12px 14px}
+.cs-card h4{margin:0 0 6px;font:700 1rem Archivo,sans-serif;display:flex;align-items:center;gap:8px}
+.cs-card h4 span{font:600 .75rem"Atkinson Hyperlegible Next",sans-serif;color:var(--soft)}
+.cs-card ul{list-style:none;margin:0;padding:0}
+.cs-card li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.cs-card li:first-child{border-top:0}
+.cs-card li code{justify-self:start;white-space:normal;overflow-wrap:anywhere}
+.cs-card li p{grid-column:1/-1;margin:0;font-size:.92rem}
+.cs-card .cp{min-height:44px;min-width:44px;padding:4px 10px;font-size:.82rem;background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.cs-card .cp:hover{border-color:var(--ink)}
+.cheat{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95rem}
+.cheat th,.cheat td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1.5px solid var(--line)}
+.cheat th{font-family:Archivo,sans-serif}
+.cheat tbody th{font-weight:400;font-family:inherit}
+.cheat td[data-l]{}
+@media(max-width:600px){.cheat thead{display:none}.cheat tr{display:grid;padding:8px 0;border-bottom:1.5px solid var(--line)}.cheat th,.cheat td{border:0;padding:2px 0}.cheat td::before{content:attr(data-l) ": ";font-weight:600;color:var(--soft)}}
+.cheat caption{text-align:left;font-weight:700;padding:14px 0 4px;font-family:Archivo,sans-serif;font-size:1.1rem}
+</style>
+<section class="band" id="agents" aria-labelledby="ag-h">
+ <div class="wrap">
+  <h2 id="ag-h">Agents and commands</h2>
+  <p class="lede">BMad V7 gives you a Chief of Staff and a small team of coaches. Each coach has one job and a command to call them. You can also just say their name, for example "Hey Mary, …", or ask the BMad agent to point you to the right one.</p>
+
+  <h3 id="team-h">Meet the team</h3>
+  <p>BMad groups its work into phases: clarify, plan and design, slice into stories, then build and verify. They're not fixed steps. A big or fuzzy idea usually goes through them in order. A small, clear change can go straight to building.</p>
+  <ol class="stages" aria-labelledby="team-h">
+   <li><h3>Clarify the idea</h3>
+    <div class="agent"><b><span aria-hidden="true">🔍</span> Mary · Business Analyst</b><ul><li>Runs brainstorming sessions</li><li>Researches the market and competitors</li><li>Writes the product brief</li></ul><p><code>/bmad-agent-analyst</code> or <code>/bmad-brainstorming</code></p></div>
+   </li>
+   <li><h3>Plan and design</h3>
+    <div class="agent"><b><span aria-hidden="true">📋</span> John · Product Manager</b><ul><li>Decides what to build first</li><li>Writes the requirements (PRD)</li></ul><p><code>/bmad-agent-pm</code></p></div>
+    <div class="agent"><b><span aria-hidden="true">🎨</span> Sally · User Experience Designer</b><ul><li>Screens, app flows and visual direction</li><li>Only needed if your app has screens</li></ul><p><code>/bmad-agent-ux-designer</code></p></div>
+    <div class="agent"><b><span aria-hidden="true">🏗️</span> Winston · Architect</b><ul><li>Picks the technologies and versions</li><li>Writes the technical plan</li></ul><p><code>/bmad-agent-architect</code></p></div>
+   </li>
+   <li><h3>Slice into stories</h3>
+    <div class="agent"><b><span aria-hidden="true">🗂️</span> Sofia · Product Owner</b><ul><li>Turns plans into epics and stories</li><li>Tracks what's ready next</li><li>Handles changes of direction</li></ul><p><code>/bmad-agent-po</code></p></div>
+   </li>
+   <li><h3>Build and verify</h3>
+    <div class="agent"><b><span aria-hidden="true">🛠️</span> Amelia · Developer</b><ul><li>Builds one story at a time</li><li>Reviews code and writes tests</li><li>Runs the end-of-epic retrospective</li></ul><p><code>/bmad-build</code> or <code>/bmad-agent-dev</code></p></div>
+   </li>
+  </ol>
+  <div class="always">
+   <div><b><span aria-hidden="true">🛎️</span> Any time: the BMad guide</b><p><code>/bmad</code> recommends what to do next, updates BMad and adds modules. When in doubt, type <code>/bmad What's next?</code></p></div>
+   <div><b><span aria-hidden="true">🎉</span> Any time: party mode</b><p><code>/bmad-party-mode</code> invites the whole team into one chat to argue it out while you host.</p></div>
+   <div><b><span aria-hidden="true">🧰</span> Optional extra coaches</b><p>Add-on modules bring Murat (testing), Smithy (custom skills), Nadia (founders) and Clio (creative writing). To add one, say <code>Hey BMad, add the Founder module</code>.</p></div>
+  </div>
+
+  <h3 style="margin-top:32px" id="party-h"><span aria-hidden="true">🎉</span> Party mode</h3>
+  <p class="party-lede">Party mode invites several coaches into one chat. <span class="atag"><b>Mary</b> the <i>analyst</i></span> pitches the wild idea, <span class="atag"><b>Winston</b> the <i>architect</i></span> worries about the database, <span class="atag"><b>John</b> the <i>product manager</i></span> asks what's actually in scope, and you host. Use it to weigh a decision with real trade-offs, brainstorm, stress-test a plan before any code is written, or run a retrospective. The video mentions it briefly at 4:53.</p>
+  <p><button type="button" class="partybtn" id="partybtn">Throw a party 🎉</button></p>
+  <ul class="party">
+   <li><span aria-hidden="true">🥳</span> <strong>Start the party:</strong> <code>/bmad-party-mode</code>. Everyone you've installed is invited by default. You can also name your guests in plain English, like "just Winston and Amelia".</li>
+   <li><span aria-hidden="true">🎟️</span> <strong>Ready-made guest lists:</strong> <code>/bmad-party-mode --list-groups</code> shows built-in panels, such as a code review crew and an "anti-consensus club" that's there to disagree.</li>
+   <li><span aria-hidden="true">🎤</span> <strong>Quick question, no party:</strong> <code>/bmad-party-mode --non-interactive "your question"</code> gets one round of answers and closes.</li>
+   <li><span aria-hidden="true">🔋</span> <strong>Stick with the standard party:</strong> by default, one AI voices every guest, which is quick and fine for most chats. With <code>--mode subagent</code>, each guest becomes a separate Claude helper that can research or read files on its own. <a href="https://docs.bmad-method.org/customize/run-multi-agent-discussions/">BMad's party mode docs<span class="sr"> (opens docs.bmad-method.org)</span></a> say this is slower and uses more of your plan, so save it for when each guest needs to do real homework.</li>
+   <li><span aria-hidden="true">🧾</span> <strong>Party favor:</strong> at the end it offers to save a summary page of the discussion. Take it or leave it.</li>
+   <li><span aria-hidden="true">🚫</span> <strong>Not a code review.</strong> The party talks; it doesn't run checks. Use <code>/bmad-code-review</code> for that.</li>
+  </ul>
+
+  <h3 style="margin-top:32px" id="order">A suggested order for a project</h3>
+  <p>This is an example to adapt, not a fixed rule. It works well for a new project built from scratch. A small change can go straight to <code>/bmad-build</code>, and you can skip any step tagged Optional. Whatever you do, start a fresh chat (<code>/clear</code>) before each step, and type <code>/bmad What's next?</code> if you're unsure where you are.</p>
+  <ol class="ops" id="ops"></ol>
+
+  <div class="cs-head">
+   <h3 id="cs-h">Cheat sheet: the main BMad commands</h3>
+   <div class="cs-tools" role="group" aria-label="Copy or export the cheat sheet">
+    <button type="button" id="cs-copy">Copy all</button>
+    <button type="button" class="ghost" id="cs-md" hidden>Download .md</button>
+    <button type="button" class="ghost" id="cs-csv" hidden>Download .csv</button>
+   </div>
+  </div>
+  <p class="cs-note" id="cs-msg" aria-live="polite">Copy all puts the whole sheet on your clipboard as formatted text you can paste into notes or a document.</p>
+  <div class="cs-grid" id="cheat"></div>
+  <p style="font-size:.9rem;color:var(--soft);margin-top:14px">Type these into Claude Code's chat. The full, current list is in the <a href="https://docs.bmad-method.org/reference/skills-and-agents/">BMad skills and agents reference</a>.</p>
+ </div>
+</section>
+<style>
+.vlist{list-style:none;padding:0;margin:16px 0}
+.vlist>li{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:12px;padding:16px 0;border-top:2px solid var(--line)}
+.vlist figure{margin:0}
+.vlist .shot{display:block;width:100%;padding:0;border:2px solid var(--line);border-radius:8px;overflow:hidden;background:#000;min-height:0}
+.vlist img{display:block;width:100%;height:auto}
+.vlist figcaption{font-size:.82rem;color:var(--soft);margin-top:4px}
+.ts{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-family:Archivo,sans-serif;font-size:1.05rem}
+.vlist .chap{font-size:1.1rem;margin:2px 0 4px}
+.vlist p{margin:.35em 0}
+.vlist .tip{font-size:.95rem}
+.vlist ul.sum{list-style:none;padding:0;margin:.35em 0;display:grid;gap:6px}
+.vlist ul.sum li{padding-left:10px;border-left:3px solid var(--line)}
+.vlist ul.sum b{display:block;font-size:.85rem;color:var(--soft)}
+.vlist .changed{font-size:.95rem;margin:8px 0 0}
+@media(min-width:700px){.vlist>li{grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px}}
+dialog{border:0;border-radius:12px;padding:0;max-width:min(96vw,1000px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.8)}
+dialog img{display:block;width:100%;height:auto}
+dialog .bar2{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 12px}
+dialog p{margin:0;font-size:.95rem}
+</style>
+<section class="band" id="video" aria-labelledby="vid-h">
+ <div class="wrap">
+  <h2 id="vid-h">The video, annotated</h2>
+  <p class="lede"><span aria-hidden="true">🍿</span> The video runs about 16 minutes. Each moment below has a still from the video, a timestamp that opens the video at that point, and a plain-English summary. Click a still to see it bigger.</p>
+  <p>The video is an animated tour of an imaginary "workshop". The BMad agent and its coaches answer questions from characters such as Alex and Maya. YouTube labels it "Made with AI". These are summaries, not a word-for-word transcript. For the exact words, open the video on YouTube and choose <strong>…more → Show transcript</strong> under the video.</p>
+  <ol class="vlist" id="vlist"></ol>
+ </div>
+</section>
+
+<style>
+dl.gloss{display:grid;grid-template-columns:minmax(0,1fr);max-width:900px;margin:12px 0;border-top:1px solid light-dark(#c9d3d8,#3d5a66)}
+dl.gloss dt{font-weight:700;margin:0;padding:14px 12px 2px}
+dl.gloss dd{margin:0;padding:2px 12px 14px;border-bottom:1px solid light-dark(#c9d3d8,#3d5a66);line-height:1.6}
+@media(min-width:700px){dl.gloss{grid-template-columns:13rem minmax(0,1fr)}dl.gloss dt{padding:14px 12px;border-bottom:1px solid light-dark(#c9d3d8,#3d5a66)}dl.gloss dd{padding:14px 12px}}
+</style>
+<section class="band" id="help" aria-labelledby="help-h">
+ <div class="wrap">
+  <h2 id="help-h">Help</h2>
+  <h3>Common problems <span style="font-weight:400;font-size:.95rem;color:var(--soft)">(everyone hits at least one)</span></h3>
+  <details class="fix"><summary>"command not found" after installing something</summary><div><p>Close every terminal window and open a new one. New tools only appear in windows opened after they were installed.</p></div></details>
+  <details class="fix"><summary>I can't see the BMad commands when I type /</summary><div><p>You may have pressed <kbd>Enter</kbd> without ticking Claude Code with <kbd>Space</kbd> in the installer. Run <code>npx bmad-method</code> again in your project folder and tick it. Then quit Claude Code (type <code>/exit</code>) and start it again with <code>claude</code>.</p></div></details>
+  <details class="fix"><summary>The AI keeps forgetting things or gets confused</summary><div><p>The chat has probably run too long. Make sure your work is saved in a document, type <code>/clear</code>, and start the next step in a fresh chat. Avoid relying on <code>/compact</code>, which can make it forget things.</p></div></details>
+  <details class="fix"><summary>I want to go back to an earlier chat</summary><div><p>Type <code>/resume</code> in Claude Code and pick the chat from the list.</p></div></details>
+  <details class="fix"><summary>I already use BMad version 6</summary><div><p>Ask the BMad agent to migrate your project, for example <code>Hey BMad, migrate this project to V7</code>. It shows you the plan and a checklist before it changes any files, and keeps your version 6 work archived. If you'd rather stay on version 6, use the <a href="../v6/">v6 guide</a>.</p></div></details>
+  <details class="fix"><summary>How do I update BMad later?</summary><div><p>In Claude Code, run <code>/bmad setup</code> again. It checks for newer versions and updates them.</p></div></details>
+  <details class="fix"><summary>Is there a way that doesn't need Node.js?</summary><div><p>Yes. BMad is also available as a Claude Code plugin. Inside Claude Code, run these three commands one at a time, then <code>/bmad-core-tools:bmad setup</code>:</p>
+   <div class="cmd"><pre><span class="where">In Claude Code</span><code>/plugin marketplace add bmad-code-org/bmad-plugins</code></pre><button type="button" data-copy>Copy</button></div>
+   <div class="cmd"><pre><span class="where">In Claude Code</span><code>/plugin install bmad-core-tools@bmad</code></pre><button type="button" data-copy>Copy</button></div>
+   <div class="cmd"><pre><span class="where">In Claude Code</span><code>/plugin install bmad-method@bmad</code></pre><button type="button" data-copy>Copy</button></div>
+  </div></details>
+
+  <h3 style="margin-top:28px" id="gloss-h"><span aria-hidden="true">📖</span> Words you'll hear</h3>
+  <dl class="gloss">
+   <dt>Agent</dt><dd>An AI set up to play one role, such as analyst or developer.</dd>
+   <dt id="g-ai">AI</dt><dd>Artificial intelligence: software that can understand requests and write text or code, like Claude.</dd>
+   <dt id="g-bmad">BMad</dt><dd>Short for "Breakthrough Method for Agile AI-Driven Development", the name of the method and its set of agents.</dd>
+   <dt>Chief of Staff</dt><dd>The BMad agent: your single front door, who points you to the right coach and handles setup and updates.</dd>
+   <dt id="g-cli">CLI</dt><dd>Command-line interface: a program you use by typing commands in the terminal, rather than clicking.</dd>
+   <dt id="g-ide">Coding tool (IDE)</dt><dd>Integrated development environment: the program you write code in, such as VS Code or Cursor. Claude Code can also run on its own in the terminal.</dd>
+   <dt>Context</dt><dd>Everything the AI is holding in mind in the current chat. Too much makes it less reliable.</dd>
+   <dt>Context rot</dt><dd>When an AI is given so much at once that it gets confused and forgets your rules.</dd>
+   <dt>Elicitation</dt><dd>Prompts that push the AI to challenge and improve its own draft.</dd>
+   <dt>Epic and story</dt><dd>An epic is a big chunk of work. A story is one small, testable piece of it.</dd>
+   <dt>Git worktree</dt><dd>A separate copy of your project's files for one feature, so two features being built at once never collide.</dd>
+   <dt>Greenfield / brownfield</dt><dd>Starting from nothing / changing an existing project.</dd>
+   <dt>Invariant</dt><dd>A hard rule your system must never break, such as never charging a card twice.</dd>
+   <dt id="g-lts">LTS</dt><dd>Long-term support: the steady version of a tool, such as Node.js, that gets fixes for the longest time.</dd>
+   <dt>Module</dt><dd>An add-on pack of BMad agents and skills. The core BMad Method module is all you need to start.</dd>
+   <dt id="g-mvp">MVP</dt><dd>Minimum viable product: the smallest version worth releasing.</dd>
+   <dt id="g-pc">PC</dt><dd>Personal computer: here, a Windows computer.</dd>
+   <dt id="g-pm">PM</dt><dd>Product manager: the person (or agent) who decides what to build and why.</dd>
+   <dt id="g-prd">PRD</dt><dd>Product requirements document: what the product must do.</dd>
+   <dt>Progressive disclosure</dt><dd>Loading only the instructions a conversation needs, when it needs them, so the AI stays focused.</dd>
+   <dt id="g-qa">QA</dt><dd>Quality assurance: checking that the finished work does what it should.</dd>
+   <dt id="g-sharding">Sharding</dt><dd>Splitting one long document into smaller files, usually one per section. For example, a big architecture document becomes separate files for coding standards, tech stack and folder structure. Each agent then reads only the pieces it needs, which keeps it focused.</dd>
+   <dt>Skill</dt><dd>A packaged set of instructions an agent can load by name, such as <code>/bmad-build</code>.</dd>
+   <dt>Terminal</dt><dd>The text window where you type commands.</dd>
+  </dl>
+
+  <h3 style="margin-top:28px">Official sources</h3>
+  <ul>
+   <li><a href="https://www.youtube.com/watch?v=uSJDBV_ubnw">AI Shouldn't Replace Your Brain. Meet BMad V7. (YouTube, BMad Code)</a></li>
+   <li><a href="https://github.com/bmad-code-org/BMAD-METHOD/releases">BMad release notes on GitHub</a></li>
+   <li><a href="https://docs.bmad-method.org/start/install-bmad/">How to install BMad (docs.bmad-method.org)</a></li>
+   <li><a href="https://docs.bmad-method.org/reference/skills-and-agents/">BMad skills and agents reference</a></li>
+   <li><a href="https://github.com/bmad-code-org/BMAD-METHOD">BMAD-METHOD on GitHub</a></li>
+   <li><a href="https://code.claude.com/docs/en/setup">Claude Code setup guide</a></li>
+  </ul>
+ </div>
+</section>
+</main>
+
+<footer class="wrap" style="padding:24px 16px 40px;color:var(--soft);font-size:.9rem">
+ <p><strong>Happy building!</strong> Made with care for first-time builders. <span aria-hidden="true">🚀</span> An unofficial beginner's guide for Claude users. Steps checked against the BMad and Claude Code documentation on 14 December 2026. Video stills are from the BMad Code YouTube channel.</p>
+</footer>
+
+<style>
+.totop{position:fixed;right:16px;bottom:16px;z-index:10;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--bg);border:2px solid var(--bg);font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgb(0 0 0/.25)}
+.totop[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+footer{padding-bottom:88px!important}
+@media(max-width:600px){.totop{width:48px;height:48px;padding:0!important;justify-content:center;font-size:1.3rem;right:12px;bottom:12px}.totop .tt-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+</style>
+<a href="#top" class="totop" id="totop" hidden><span aria-hidden="true">↑</span><span class="tt-l"> Back to top</span></a>
+<dialog id="lb" aria-labelledby="lbcap">
+ <img id="lbimg" alt="">
+ <div class="bar2"><p id="lbcap"></p><button type="button" id="lbclose">Close</button></div>
+</dialog>
+
+<style>
+/* calmer, less templated finish */
+.need li,.doors li,.party li,.cs-card,ol.steps>li,.route li,.stages>li,details.fix,.agent,.note,.changed,.vidcard,fieldset.os,.flow li{border-radius:4px!important;box-shadow:none!important}
+.need li:hover,.doors li:hover,.party li:hover,.cs-card:hover{transform:translateY(-3px)!important;box-shadow:0 8px 20px rgb(6 34 46/.14)!important}
+.changed{border:0!important;border-left:4px solid var(--acc)!important;background:var(--accbg);padding:10px 14px!important}
+.note{border-left-width:4px!important}
+.cmd,.cmd button,button,.btn,fieldset.os label{border-radius:4px!important}
+.freq{border-radius:3px!important}
+.hero .meta li{border-radius:3px!important}
+.totop{border-radius:4px!important;box-shadow:none!important}
+.crew .av{font-size:1.6rem;background:var(--bg)}
+.route li::before,ol.steps>li h3::before,ol.ops>li::before{border-radius:3px!important}
+h1,h2{letter-spacing:-.01em}
+</style>
+<style>
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes shine{from{background-position:0 0}to{background-position:200% 0}}
+.crew .crewm .av{animation:pop .5s cubic-bezier(.3,1.4,.5,1) both}
+.crew .crewm:nth-child(2) .av{animation-delay:.08s}.crew .crewm:nth-child(3) .av{animation-delay:.16s}.crew .crewm:nth-child(4) .av{animation-delay:.24s}.crew .crewm:nth-child(5) .av{animation-delay:.32s}.crew .crewm:nth-child(6) .av{animation-delay:.4s}.crew .crewm:nth-child(7) .av{animation-delay:.48s}
+.done input:checked{animation:bump .35s ease}
+.cheer{margin-left:6px;font-weight:600;color:var(--ok)}
+.bar span{background:linear-gradient(90deg,var(--acc),#ffb300,var(--acc));background-size:200% 100%;animation:shine 2.5s linear infinite;transition:width .4s ease}
+button[data-copy].ok{animation:bump .3s ease}
+.partybtn{margin-top:4px;background:var(--acc);border-color:var(--acc);color:#fff}
+</style>
+<style>
+.hamb{position:fixed;top:12px;right:12px;z-index:25;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px!important;background:var(--bg)!important;color:var(--ink)!important;border:2px solid var(--ink)!important;box-shadow:0 4px 14px rgb(0 0 0/.18)}
+.hb{display:grid;gap:4px;width:20px}.hb i{display:block;height:2px;background:currentColor;border-radius:2px}
+.drawer{position:fixed;z-index:40;top:0;right:0;bottom:0;margin:0;height:100dvh;max-height:none;width:min(340px,88vw);max-width:none;border:0;border-radius:0!important;padding:0;background:var(--bg);color:var(--ink);box-shadow:-8px 0 30px rgb(0 0 0/.25);overflow-y:auto;overscroll-behavior:contain}
+.drawer[hidden],.drbg[hidden]{display:none}
+.drbg{position:fixed;inset:0;z-index:39;background:rgb(0 0 0/.45)}
+.drawer:not([hidden]){animation:slidein .2s ease}
+@keyframes slidein{from{transform:translateX(100%)}to{transform:none}}
+.dr-top{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 8px 20px;border-bottom:2px solid var(--line)}
+.dr-top p{margin:0;font:700 1.1rem Archivo,sans-serif}
+.dr-top button{background:transparent!important;color:var(--ink)!important;border:2px solid var(--line)!important;font-size:1.1rem}
+.drawer ul{list-style:none;margin:0;padding:8px 0}
+.drawer li a{display:flex;align-items:center;min-height:44px;padding:4px 20px;text-decoration:none;font-weight:600}
+.drawer li a:hover{background:var(--card)}
+.drawer li.sub a{padding-left:40px;font-weight:400;font-size:.95rem}
+.drawer li a[aria-current="true"]{box-shadow:inset 4px 0 0 var(--acc);background:var(--card)}
+.dr-other{margin:8px 20px 24px;padding-top:12px;border-top:2px solid var(--line)}
+.dr-other a{font-weight:700}
+@media(max-width:600px){.hamb-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.hamb{padding:0 12px!important}}
+header.hero .wrap{padding-right:clamp(16px,14vw,130px)}
+</style>
+<script>
+{
+const V='https://youtu.be/uSJDBV_ubnw?t=';
+const route=[
+ ['Stress-test your idea','Mary, the analyst','/bmad-brainstorming','Mary, the analyst, challenges weak assumptions early, like who actually pays on day one. Run a brainstorm, or ask Mary for a product brief with /bmad-agent-analyst.',270,'4:20'],
+ ['Design the experience','Sally, the user experience designer','/bmad-agent-ux-designer','Optional. Sally, the user experience designer, covers brand direction, design systems and every screen state, and can make live HTML mockups.',315,'5:04'],
+ ['Write the requirements (PRD)','John, the product manager','/bmad-agent-pm','John, the product manager, trims the wish list to what matters and writes clear outcomes, requirements and invariants (rules the system must never break).',390,'6:07'],
+ ['Design the technical plan','Winston, the architect','/bmad-agent-architect','Winston, the architect, picks dependable technology and lays out each trade-off. For an existing project, Winston first checks how ready the code is for AI agents.',440,'7:08'],
+ ['Plan the epics and stories','Sofia, the product owner','/bmad-agent-po','Sofia, the product owner, keeps future work as short placeholders and fills in each story only when you\'re ready to build it.',615,'10:03'],
+ ['Build one story at a time','Amelia, the developer','/bmad What\'s next?','Start a fresh chat for each story. BMad suggests bmad-build: Amelia, the developer, plans, builds, tests and reviews, then pauses for you to approve before anything is marked done.',650,'10:50'],
+ ['Review and test','You, plus a review agent','/bmad-code-review','Get the work reviewed, then try it yourself. For deeper testing, the optional Test Architect module adds Murat, the test architect.',685,'11:25']
+];
+const vids=[
+ [8,'Welcome to the workshop','The video opens as an animated tour. The BMad agent, the Chief of Staff, welcomes Alex, who has had a rough day "vibing without a plan" and asks whether modern AI really needs a system.',null,null,'An animated workshop entrance. A young man in a sweater holds a notepad beside a friendly white robot in a blue scarf, labeled BMad Agent, Chief of Staff.'],
+ [45,'Why BMad exists','The BMad agent explains that many people treat AI like a vending machine: hand it a prompt and hope. That works for small tasks but hits a wall as things grow. BMad instead pairs you with specialist coaches who draw out your own best ideas and keep you in the driver\'s seat.',null,null,'The young man sits overwhelmed by floating question cards while a grey robot inspects them, beside a panel titled "Ambitious Prototype vs. Real Craft".'],
+ [100,'One front door','You don\'t need to memorize the coaches. Bring any goal or question to the BMad agent, or go straight to a specialist, for example asking for Sally, or simply "the design agent", for design help.','Not sure who to ask? Start with Hey BMad and describe what you want.',null,'The robot Chief of Staff and the young man stand in the entrance hall, with the caption "Start with BMad, or talk to any coach directly".'],
+ [135,'Specs and standalone skills','Asked why not just use a spec tool and lots of one-off skills, the BMad agent says specs alone pile up and go stale, and many one-off skills only patch old model quirks. BMad\'s skills are optional and work alongside others.',null,null,'An empty grey room holding a single desk with a box labeled SPEC, captioned "The spec-only trap: context rot and overplanning".'],
+ [205,'Zero forced ceremony','A small bug fix doesn\'t need requirements documents. V7 matches the amount of process to the risk: just ask your coding tool for tiny changes, use /bmad-build for small, clear ones, and save the planning coaches for big or unclear ideas.','This is the "pick the right door" idea in the First project section above.',null,'The Chief of Staff points to three doors labeled Quick Fix, Product and System.'],
+ [225,'The quick fix door','For a bounded fix or prototype, Amelia, the developer, checks your files first, plans with you if needed, builds, runs targeted tests and hands you a verified change.',null,null,'A small robot developer steps out of the Quick Fix door holding a tablet with a check mark, captioned "BMad build: inspect, clarify, integrated loops, verified diff".'],
+ [270,'Discovery with Mary','Maya wants to skip planning and start coding. Mary, the analyst, asks who actually pays on day one and what breaks first if Maya is wrong. Killing a weak assumption early counts as a win. Brainstorming, product briefs and party mode all happen here.',null,null,'Mary, a white robot with a crystal on its head, stands by balance scales opposite a frowning woman holding notes, captioned "Pump the brakes before burning a month of code".'],
+ [315,'Design with Sally','Sally, the user experience designer, rejects generic "AI slop" designs. Sally covers brand direction, design systems, usability checks and every empty, loading and error state, works with tools like Figma, and can make live HTML mockups.',null,null,'Sally, a robot in a red beret holding color swatches, shows two screen designs on a light table to two smiling people.'],
+ [390,'Specs with John','John, the product manager, cuts 20 feature wishes down to the two that matter and replaces long unread documents with short, checkable outcomes and requirements.',null,null,'In a domed observatory, John, a robot in a flat cap, holds up two cards beside an architect robot and a man with a clipboard, with tags reading Outcomes, Capabilities, Requirements and Invariants.'],
+ [420,'What\'s an invariant?','An invariant is a hard rule your system must never break, such as never charging a card twice. BMad helps you define them and then checks the work against every one.','Think of an invariant as a promise your app makes to its users.',null,'The same observatory scene with a tangle of old pipes on the table, captioned "10-year-old live production repo, zero written docs".'],
+ [440,'Existing code with Winston','For an older system with no documentation (a "brownfield" project), Winston, the architect, first scans the code for how ready it is for AI agents and lists problem spots to clean up.',null,null,'Winston, the architect robot in a waistcoat, gestures at the pipe model, captioned "Retired rotting summary docs that go stale day one".'],
+ [470,'A lean AGENTS.md','Messy code overpowers any style rules, so spotting problem areas early helps. Winston, the architect, then helps write a short AGENTS.md file of what really matters and lays out trade-offs, such as a fast switch-over versus a migration with no downtime.',null,null,'Winston projects a glowing blue scan over the pipe model as the man looks on, labeled "Deep recon and lean AGENTS.md".'],
+ [535,'Context rot','Load 50 thick manuals onto an AI at once and it gets confused and forgets your rules. The video calls this context rot.',null,null,'A vault lined with drawers glowing blue and orange, with a floating blue crystal in the center between the Chief of Staff and the young man.'],
+ [560,'Progressive disclosure','V7 keeps only the core coaches and a few skills loaded, and pulls in the exact capability a conversation needs, when it needs it. That\'s "progressive disclosure".','You don\'t have to do anything to get this. BMad handles it for you.',null,'The same vault, the young man shrugging and smiling, labeled "Apothecary vault: progressive disclosure".'],
+ [615,'Pull-based planning with Sofia','Instead of writing 50 story files weeks early, future epics stay short placeholders until you pull them in. The ticket becomes the living spec and can sync to GitHub Issues, Jira, Linear, Notion, Trello or Shortcut.',null,null,'Two robots at separate workbenches labeled Worktree A and Worktree B, beside a board with columns for Jira, Linear and GitHub.'],
+ [650,'Building with Amelia','Each feature is built in its own isolated workspace (a Git worktree) so two features never collide. Four independent code review "lenses" check correctness, security, architecture and testing, and you get a visual walkthrough of the changes.','You can turn lenses on or off, or add your own.',null,'Amelia, the developer robot, works at Worktree A beside a panel listing four review lenses: correctness, security, architecture and testability.'],
+ [675,'The built gate','One rule never bends: automated builds pause for you before a story is marked done. BMad never marks a story done behind your back.',null,null,'Several robots and a man gather around a workbench with two glowing check-mark cubes, captioned "Unbreakable human sign-off gate".'],
+ [685,'Testing with Murat','Murat, the test architect, from an optional module, plans testing around risk, hunts edge cases and checks that your tests really catch problems.',null,null,'The robots cheer as a sign reads "Ship it!", while Murat, the test architect, stands in a glass booth.'],
+ [710,'Your company\'s rules','What if your company has strict security policies or its own style? Smithy, from the optional Toolsmith module, keeps your setup local and builds on top of BMad\'s core.',null,null,'Smithy, a copper robot, stands by a forge beside a block labeled BMAD CORE as the young man takes notes.'],
+ [765,'Five safe layers','Your company rules, team habits, project settings and personal tweaks sit in separate layers on top of BMad\'s core, so updating BMad never wipes them out. Smithy also helps you build your own skills and tests them against plain AI before use.',null,null,'Wooden layers stacked on BMAD CORE read Org Rules, Team, Project and Personal, with Smithy and the Chief of Staff on either side.'],
+ [795,'Customizing without Smithy','You can also just ask: "Hey BMad, let\'s customize the BMad build code review lenses to add our security checklist." The /bmad-customize skill handles the details.','Try this once your team has its own checklists or style rules.',null,'The same layered stack with a caption: "Hey BMad, add our security checklist to review lenses".'],
+ [825,'Beyond software: Nadia','The same coaching works outside software. Nadia, the founder coach, from an optional module, helps with customer interviews, positioning, pricing and practicing an investor pitch.',null,null,'In a sunny glass conservatory, Nadia, a robot in an orange jacket, and Clio, a robot in a purple scarf, stand beside a smiling woman holding a storyboard.'],
+ [845,'Beyond software: Clio','Clio, the creative coach, learns your writing voice from your own samples, checks talks, articles and decks for generic AI writing, and won\'t invent personal stories in your name.',null,null,'Clio, the creative coach, holds up a written page while the woman shows cards, labeled "Clio, creative coach".'],
+ [875,'Coming from version 6','Version 6 users can move up with BMad\'s migration, which previews every step and keeps old work archived. V7 also runs in many other coding tools, alongside other skills and tools you already use.','In this guide, see Help → "I already use BMad version 6".',null,'The Chief of Staff stands at an old computer showing MIGRATE, beside a blueprint labeled "V7 Ready", captioned "BMad migrate method: previews every step, V6 archived safe".'],
+ [900,'Your first five minutes','Run npx bmad-method, open your coding tool, say "Hey BMad", and take the guided tour.','This is exactly what setup steps 7 to 9 walk you through.',null,'The young man takes notes as the Chief of Staff points to a computer screen showing the install command.'],
+ [930,'Wrap-up','Alex sums up: not a rigid assembly line, not a lonely spec folder, but a workshop of coaches that keeps you in charge. BMad is free, open-source (MIT license) and works with many AI models.',null,null,'A cutaway dollhouse view of the whole workshop, every room with its coach, captioned "BMad Method V7: free, model agnostic, open source, MIT".']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const at=h=>h.replace(/\b(Mary|John|Sally|Winston|Sofia|Amelia|Quinn|Murat)(,? the )((?:business |product |QA |UX |user experience )?(?:analyst|product manager|architect|product owner|developer|designer|test architect|agent)(?: agent)?)/g,'<span class="atag"><b>$1</b>$2<i>$3</i></span>');
+const cm=h=>at(h).replace(/\b(npx bmad-method(?:@[\d.]+)?(?: install)?)/g,'<code>$1</code>').replace(/(^|[\s(])((?:\/|\*)[a-z][\w:-]*(?: What&#39;s next\?)?|rm -rf|bmad-build)(?=[\s.,:;)]|$)/g,'$1<code>$2</code>').replace(/types claude,/,'types <code>claude</code>,');
+const fmt=t=>{const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=String(t%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${s}`:`${m}:${s}`};
+const pad=t=>String(t).padStart(4,'0');
+
+
+const ops=[
+ ['/bmad setup','Set up BMad in the project','Once per project, and after updating BMad',0],
+ ['/bmad-brainstorming','Explore the idea with Mary, the analyst','Once at the start',1],
+ ['/bmad-agent-analyst','Ask Mary, the analyst, for a product brief','Once per project',1],
+ ['/bmad-agent-pm','Write the requirements (PRD) with John, the product manager','Once per project. Update it if the scope changes',0],
+ ['/bmad-agent-ux-designer','Design screens and flows with Sally, the user experience designer','Once, if the app has screens',1],
+ ['/bmad-party-mode','Let the agents debate the plan before you commit','At big decisions',1],
+ ['/bmad-agent-po','Turn the plan into numbered requirements and epics with Sofia, the product owner','Once per project',0],
+ ['/bmad-agent-architect','Write the technical plan with Winston, the architect','Once. Revisit if the technology changes',0],
+ ['/bmad-advanced-elicitation','Push the AI to improve a draft','After any important draft section',1],
+ ['/bmad-shard-pro','Split long documents into smaller files','When documents get long',1],
+ ['/bmad-agent-po','Ask Sofia, the product owner, to draft the stories for the next epic','Once per epic',0],
+ ['/bmad What\'s next?','Build the next story (accept bmad-build)','Every story, in a fresh chat',0],
+ ['/bmad-code-review','Get the finished story reviewed, then try it yourself','Every story',0],
+ ['/bmad-qa-generate-e2e-tests','Add end-to-end tests','When a feature is complete',1],
+ ['/bmad-retrospective','Look back on what went well and what to change','End of each epic',0],
+ ['/bmad-agent-po','Ask Sofia, the product owner, to close the epic','End of each epic',0],
+ ['/bmad-project-context','Refresh the project notes (AGENTS.md) all agents read','After big changes',1]
+];
+document.getElementById('ops').innerHTML=ops.map(([c,w,f,o])=>`<li><p><code>${esc(c)}</code><span class="freq">${esc(f)}</span>${o?'<span class="freq opt">Optional</span>':''}</p><p>${esc(w)}</p></li>`).join('');
+const cheat=[
+ ['Help','Use any time','--c1',[['/bmad','Your guide: says what to do next, checks status, updates BMad'],['/bmad setup','Sets up or updates BMad in the project'],['/bmad status','Shows whether BMad is installed and working'],['/bmad-customize','Adds your own rules on top of BMad, safely']]],
+ ['Clarify','Phase','--c2',[['/bmad-brainstorming','Guided brainstorming session'],['/bmad-forge-idea','Pressure-tests an early idea'],['/bmad-deep-recon','Researches a topic or your code'],['/bmad-agent-analyst','Mary: research, briefs, business cases']]],
+ ['Plan and design','Phase','--c3',[['/bmad-agent-pm','John: requirements (PRD) and planning'],['/bmad-agent-ux-designer','Sally: screens, flows, visual design'],['/bmad-agent-architect','Winston: technical plan and tech stack'],['/bmad-facilitate','Coaches you through any document template'],['/bmad-advanced-elicitation','Challenges a draft to make it better'],['/bmad-shard-pro','Splits long documents into smaller files']]],
+ ['Slice into stories','Phase','--c4',[['/bmad-agent-po','Sofia: epics, stories, changes of direction']]],
+ ['Build and verify','Phase','--c5',[['/bmad-build','Builds one change: plan, code, tests, self-review'],['/bmad-agent-dev','Amelia: building, reviews, tests'],['/bmad-code-review','Reviews finished code'],['/bmad-walkthrough','Walks you through changes one chunk at a time'],['/bmad-qa-generate-e2e-tests','Writes end-to-end tests'],['/bmad-retrospective','End-of-epic look back']]],
+ ['Extras','Use any time','--c6',[['/bmad-party-mode','Several agents discuss an idea together'],['/bmad-project-context','Creates or refreshes AGENTS.md'],['/bmad-ingest','Brings in existing material, such as notes or specs'],['/clear','Starts a fresh chat (Claude Code)'],['/resume','Returns to an earlier chat (Claude Code)']]]
+];
+document.getElementById('cheat').innerHTML=cheat.map(([g,sub,c,rows])=>`<section class="cs-card" style="--c:var(${c})" aria-label="${esc(g)}"><h4>${esc(g)}<span>${esc(sub)}</span></h4><ul>${rows.map(([cmd,w])=>`<li><code>${esc(cmd)}</code><button type="button" class="cp" data-copy="${esc(cmd)}" aria-label="Copy ${esc(cmd)}">Copy</button><p>${esc(w)}</p></li>`).join('')}</ul></section>`).join('');
+const csMd=()=>['# BMad Method cheat sheet','','Type these into Claude Code\'s chat. Full list: https://docs.bmad-method.org/reference/skills-and-agents/',''].concat(...cheat.map(([g,sub,c,rows])=>[`## ${g} (${sub})`,'',...rows.map(([cmd,w])=>`- \`${cmd}\`: ${w}`),''])).join('\n');
+const csCsv=()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"';return ['Group,Command,What it does'].concat(...cheat.map(([g,sub,c,rows])=>rows.map(([cmd,w])=>[g,cmd,w].map(q).join(',')))).join('\r\n')};
+const csMsg=m=>{const e=document.getElementById('cs-msg');e.textContent=m};
+document.getElementById('cs-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(csMd());csMsg('Copied. Paste it into your notes, a document or an email.')}catch(e){csMsg('Your browser blocked copying. Select the cards and copy them instead.')}});
+(async()=>{let dl=null;try{dl=window.claude?await window.claude.use('downloads'):null}catch(e){}
+ if(!dl)return;
+ const md=document.getElementById('cs-md'),csv=document.getElementById('cs-csv');md.hidden=false;csv.hidden=false;
+ const save=async(filename,data)=>{try{await dl.save({filename,data});csMsg('Saved '+filename+'.')}catch(e){const c=e&&e.code;csMsg(c==='declined'?'Download canceled.':c==='rate_limited'?'Please wait a moment and try again.':'Downloads aren\'t available here. Use Copy all instead.');if(!['declined','rate_limited'].includes(c)){md.hidden=true;csv.hidden=true}}};
+ md.addEventListener('click',()=>save('bmad-cheat-sheet.md',csMd()));
+ csv.addEventListener('click',()=>save('bmad-cheat-sheet.csv','﻿'+csCsv()));
+})();
+const tt=document.getElementById('totop');
+const onScroll=()=>{tt.hidden=window.scrollY<600};
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+tt.addEventListener('click',e=>{e.preventDefault();const t=document.getElementById('top');t.scrollIntoView();t.focus({preventScroll:true});try{history.replaceState(null,'',location.pathname+location.search)}catch(err){}});
+document.getElementById('route').innerHTML=route.map(([t,who,cmd,txt,sec,lab])=>`<li><h3>${esc(t)}</h3><p class="who">${at(esc(who))}</p><div><div class="cmd"><pre><span class="where">In Claude Code</span><code>${esc(cmd)}</code></pre><button type="button" data-copy>Copy</button></div><p>${cm(esc(txt))}</p><p class="vid">In the video: <a href="${V}${sec}">${lab}<span class="sr"> (opens YouTube)</span></a></p></div></li>`).join('');
+
+document.getElementById('vlist').innerHTML=vids.map(([t,ch,sum,tip,chg,alt])=>`<li><figure><button type="button" class="shot" data-t="${t}" aria-label="Enlarge still at ${fmt(t)}: ${esc(ch)}"><img src="stills/t${pad(t)}.jpg" width="640" height="360" loading="lazy" alt="${esc(alt)}"></button><figcaption>Video timestamp [${t<3600?fmt(t).padStart(5,"0"):fmt(t)}]</figcaption></figure><div><a class="ts" href="${V}${t}"><span aria-hidden="true">▶&nbsp;</span>${fmt(t)}<span class="sr"> – open the video at this point on YouTube</span></a><h3 class="chap">${esc(ch)}</h3>${Array.isArray(sum)?`<ul class="sum">${sum.map(x=>{const [k,v]=x.split('|');return `<li><b>${esc(k)}</b> ${cm(esc(v))}</li>`}).join('')}</ul>`:`<p>${cm(esc(sum))}</p>`}${tip?`<p class="tip"><strong>Beginner tip:</strong> ${cm(esc(tip))}</p>`:''}${chg?`<p class="changed"><b>Changed since the video:</b> ${cm(esc(chg))}</p>`:''}</div></li>`).join('');
+
+const live=m=>{const l=document.getElementById('live');l.textContent='';setTimeout(()=>l.textContent=m,50)};
+for(const c of document.querySelectorAll('.cmd')){if(!c.querySelector('.where')){const w=document.createElement('span');w.className='where';w.innerHTML='<span data-os="mac">In Terminal</span><span data-os="win">In PowerShell</span>';c.querySelector('pre').prepend(w)}}
+
+const ACR={AI:['Artificial intelligence','software that can understand requests and write text or code, like Claude','ai'],PRD:['Product requirements document','a document listing what the product must do','prd'],MVP:['Minimum viable product','the smallest version of a product worth releasing','mvp'],IDE:['Integrated development environment','the program you write code in, such as VS Code','ide'],QA:['Quality assurance','checking that finished work does what it should','qa'],PM:['Product manager','the person or agent who decides what to build and why','pm'],LTS:['Long-term support','the steady version of a tool that gets fixes the longest','lts'],PC:['Personal computer','here, a Windows computer','pc'],CLI:['Command-line interface','a program you use by typing commands rather than clicking','cli'],BMad:['Breakthrough Method for Agile AI-Driven Development','the method and its set of agents','bmad']};
+let tipN=0;
+const mkTip=(word)=>{const [full,what,id]=ACR[word];const n=++tipN;const w=document.createElement('span');w.className='abw';w.innerHTML=`<button type="button" class="ab" aria-expanded="false" aria-controls="tip${n}">${word}</button><span class="abtip" id="tip${n}" role="note" hidden><b>${word}</b> stands for <b>${full}</b>: ${what}. <a href="#g-${id}">See the glossary</a></span>`;return w};
+const SKIP='code,pre,kbd,button,a,nav,dt,.gloss,.fly,script,style,.where,.abtip,title,h1,label,summary,.cs-tools';
+const rx=/\b(AI|PRD|MVP|IDE|QA|PM|LTS|PC|CLI)\b/g;
+const walk=root=>{const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest(SKIP)||!/\b(AI|PRD|MVP|IDE|QA|PM|LTS|PC|CLI)\b/.test(n.nodeValue)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const list=[];while(tw.nextNode())list.push(tw.currentNode);
+ for(const t of list){rx.lastIndex=0;const f=document.createDocumentFragment();let last=0,m;const v=t.nodeValue;while((m=rx.exec(v))){f.append(v.slice(last,m.index),mkTip(m[1]));last=m.index+m[1].length}f.append(v.slice(last));t.replaceWith(f)}};
+walk(document.getElementById('main'));
+document.querySelectorAll('[data-acr]').forEach(e=>e.replaceWith(mkTip(e.dataset.acr)));
+const closeTips=except=>document.querySelectorAll('.ab[aria-expanded="true"]').forEach(b=>{if(b!==except){b.setAttribute('aria-expanded','false');document.getElementById(b.getAttribute('aria-controls')).hidden=true}});
+document.addEventListener('click',e=>{const b=e.target.closest('.ab');if(b){const t=document.getElementById(b.getAttribute('aria-controls'));const open=t.hidden;closeTips(b);t.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open){t.style.left='0px';const r=t.getBoundingClientRect(),over=r.right-(document.documentElement.clientWidth-8);if(over>0)t.style.left=(-over)+'px'}return}if(!e.target.closest('.abtip'))closeTips()});
+window.addEventListener('resize',()=>closeTips());
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=document.querySelector('.ab[aria-expanded="true"]');if(o){closeTips();o.focus()}}});
+
+const crewMs=[...document.querySelectorAll('.crewm')];
+const keepFly=f=>{f.style.left='50%';f.style.transform='translateX(-50%)';const r=f.getBoundingClientRect(),W=document.documentElement.clientWidth;let dx=0;if(r.left<8)dx=8-r.left;else if(r.right>W-8)dx=W-8-r.right;if(dx)f.style.transform=`translateX(calc(-50% + ${dx}px))`};
+crewMs.forEach(m=>{const b=m.querySelector('.crewb'),f=m.querySelector('.fly');
+ const show=()=>{m.classList.remove('hush');keepFly(f)};
+ m.addEventListener('mouseenter',show);b.addEventListener('focus',show);
+ m.addEventListener('mouseleave',()=>m.classList.remove('hush'));
+ b.addEventListener('click',()=>{const o=!m.classList.contains('open');crewMs.forEach(x=>{x.classList.remove('open');x.querySelector('.crewb').setAttribute('aria-expanded','false')});if(o){m.classList.add('open');b.setAttribute('aria-expanded','true');show()}});
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')crewMs.forEach(m=>{m.classList.add('hush');m.classList.remove('open');m.querySelector('.crewb').setAttribute('aria-expanded','false')})});
+document.addEventListener('click',e=>{if(!e.target.closest('.crewm'))crewMs.forEach(m=>{m.classList.remove('open');m.querySelector('.crewb').setAttribute('aria-expanded','false')})});
+const navLinks=[...document.querySelectorAll('nav.toc a')];
+const secs=navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+if('IntersectionObserver' in window){const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id));navLinks.forEach(a=>{if(a.hasAttribute('aria-current'))a.setAttribute('aria-current','true')})}})},{rootMargin:'-40% 0px -55% 0px'});secs.forEach(x=>spy.observe(x))}
+document.getElementById('partybtn')?.addEventListener('click',()=>{party();live('Party time!')});
+const hamb=document.getElementById('hamb'),drawer=document.getElementById('drawer'),drbg=document.getElementById('drbg');
+const drOpen=()=>{drawer.hidden=false;drbg.hidden=false;hamb.setAttribute('aria-expanded','true');const cur=navLinks.find(a=>a.hasAttribute('aria-current'));drawer.querySelectorAll('a').forEach(a=>{a.removeAttribute('aria-current');if(cur&&a.getAttribute('href')===cur.getAttribute('href'))a.setAttribute('aria-current','true')});document.getElementById('drclose').focus()};
+const drClose=(back=true)=>{if(drawer.hidden)return;drawer.hidden=true;drbg.hidden=true;hamb.setAttribute('aria-expanded','false');if(back)hamb.focus()};
+hamb.addEventListener('click',()=>drawer.hidden?drOpen():drClose());
+document.getElementById('drclose').addEventListener('click',()=>drClose());
+drbg.addEventListener('click',()=>drClose());
+drawer.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();drClose()}if(e.key==='Tab'){const f=[...drawer.querySelectorAll('button,a[href]')];const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+drawer.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();drClose(false);const t=document.querySelector(a.getAttribute('href'));if(t){window.scrollTo({top:Math.max(0,t.getBoundingClientRect().top+window.scrollY-(t.id==='top'?0:72)),behavior:'instant'});const fc=t.matches('section,header')?(t.querySelector('h1,h2')||t):t;if(!fc.hasAttribute('tabindex'))fc.setAttribute('tabindex','-1');fc.focus({preventScroll:true})}});
+const root=document.documentElement;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const osIn=[...document.querySelectorAll('input[name=os]')];
+const setOS=v=>{root.dataset.os=v;osIn.forEach(i=>i.checked=i.value===v);store.set('bmad-os',v)};
+setOS(store.get('bmad-os')||(/Win/.test(navigator.platform||navigator.userAgent)?'win':'mac'));
+osIn.forEach(i=>i.addEventListener('change',()=>setOS(i.value)));
+
+const boxes=[...document.querySelectorAll('[data-step]')];
+let saved=[];try{saved=JSON.parse(store.get('bmad-steps')||'[]')}catch(e){}
+boxes.forEach((b,i)=>b.checked=!!saved[i]);
+const upd=()=>{const n=boxes.filter(b=>b.checked).length;const L=boxes.length;const cheer=n===0?' · Let\'s go!':n===L?' · You did it! 🎉':n>=L-2?' · Nearly there!':n>=Math.ceil(L/2)?' · Over halfway!':' · Nice start!';document.getElementById('prog').textContent=`${n} of ${L} steps done${cheer}`;if(n===L&&prev<L&&started)party();prev=n;document.getElementById('progbar').style.width=(n/boxes.length*100)+'%';document.getElementById('alldone').hidden=n!==boxes.length;store.set('bmad-steps',JSON.stringify(boxes.map(b=>b.checked)))};
+let prev=0,started=false;
+const party=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cs=['#ff2e7e','#ffb300','#2ec4b6','#7a5cff','#06d6a0','#ff8c42'];const w=document.createElement('div');w.className='confetti';w.setAttribute('aria-hidden','true');for(let i=0;i<70;i++){const c=document.createElement('i');c.style.left=Math.random()*100+'vw';c.style.background=cs[i%cs.length];c.style.animationDelay=Math.random()*.6+'s';c.style.animationDuration=2+Math.random()*1.5+'s';c.style.setProperty('--r',(Math.random()*720-360)+'deg');w.appendChild(c)}document.body.appendChild(w);setTimeout(()=>w.remove(),4500)};
+const CHEERS=['Nice start! 🙌','Node.js is ready ✅','Git knows who you are 👋','Tools installed 🧰','Claude Code is in 🤖','Project folder made 📁','BMad is installed 🎉','Claude Code is running 🚀','All set, time to build 🏁'];
+boxes.forEach((b,i)=>{const sp=document.createElement('span');sp.className='cheer';b.parentElement.appendChild(sp);const sync=()=>{sp.textContent=b.checked?CHEERS[i]||'Done!':''};sync();b.addEventListener('change',()=>{started=true;sync();upd()})});upd();
+document.getElementById('reset').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);upd();live('Checklist cleared')});
+
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-copy]');
+ if(b){const txt=b.dataset.copy||b.parentElement.querySelector('code').textContent;const old=b.textContent;
+  try{await navigator.clipboard.writeText(txt);b.textContent='Copied ✓';b.classList.remove('ok');void b.offsetWidth;b.classList.add('ok');live('Copied to clipboard')}catch(err){const r=document.createRange();r.selectNodeContents(b.parentElement.querySelector('code'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';live('Command selected. Copy it with your device\'s copy command.')}
+  setTimeout(()=>b.textContent=old,1800);return}
+ const sh=e.target.closest('.shot');
+ if(sh){const t=+sh.dataset.t,img=sh.querySelector('img'),d=document.getElementById('lb');document.getElementById('lbimg').src=img.src;document.getElementById('lbimg').alt=img.alt;document.getElementById('lbcap').textContent=`${fmt(t)} · ${sh.getAttribute('aria-label').split(': ').slice(1).join(': ')}`;lastShot=sh;d.showModal();document.getElementById('lbclose').focus()}
+});
+let lastShot=null;
+const lb=document.getElementById('lb');
+lb.addEventListener('close',()=>{if(lastShot)lastShot.focus()});
+document.getElementById('lbclose').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+}
+</script>
+</body>
+</html>

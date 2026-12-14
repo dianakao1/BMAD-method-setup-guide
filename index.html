@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMad Method setup guides</title>
+<meta name="description" content="Beginner-friendly, accessible setup guides for the BMad Method in Claude Code, for version 6.12 and version 7.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e6f4f8);--soft:light-dark(#3a5560,#a9c4cd);--acc:light-dark(#c2185b,#ff6fa3)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 "Atkinson Hyperlegible Next",system-ui,sans-serif}
+main{max-width:960px;margin:0 auto;padding:48px 16px}
+h1{font:800 clamp(2rem,6vw,3rem)/1.1 Archivo,sans-serif;margin:0 0 12px;text-wrap:balance}
+.lede{max-width:62ch;font-size:1.15rem}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin:32px 0;padding:0;list-style:none}
+.card a{display:block;height:100%;padding:24px;border-radius:6px;color:light-dark(#f2fbfc,#04262d);text-decoration:none}
+.v6 a{background:light-dark(#06222e,#cfe6ee)}
+.v7 a{background:linear-gradient(135deg,light-dark(#063a46,#c9eef0),light-dark(#0d7a84,#93d8dc))}
+.card a:hover,.card a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.card h2{font:800 1.6rem/1.15 Archivo,sans-serif;margin:0 0 8px}
+.card p{margin:6px 0}
+.tag{display:inline-block;font-weight:700;font-size:.85rem;border:1.5px solid currentColor;border-radius:3px;padding:0 8px;margin-bottom:10px}
+.go{font-weight:700;margin-top:14px}
+footer{color:var(--soft);font-size:.92rem;max-width:62ch}
+</style>
+</head>
+<body>
+<main>
+ <h1>BMad Method setup guides</h1>
+ <p class="lede">Step-by-step, beginner-friendly guides for installing the BMad Method in Claude Code, then using its AI agents to plan and build your first project. Pick the version you want to use.</p>
+ <ul class="cards">
+  <li class="card v7"><a href="v7/">
+   <span class="tag">Latest</span>
+   <h2>BMad V7 guide</h2>
+   <p>Follows the video "AI Shouldn't Replace Your Brain. Meet BMad V7." (BMad Code, December 2026).</p>
+   <p>Install with <code>npx bmad-method</code>, meet the Chief of Staff and coaches, and pick the right amount of process for each task.</p>
+   <p class="go">Open the V7 guide →</p>
+  </a></li>
+  <li class="card v6"><a href="v6/">
+   <span class="tag">Version 6.12</span>
+   <h2>BMad v6 guide</h2>
+   <p>Follows "The Official BMad-Method Masterclass" video (BMad Code, August 2025), with steps updated for version 6.12.</p>
+   <p>Install with <code>npx bmad-method@6.12.4 install</code> and work through the five core agents.</p>
+   <p class="go">Open the v6 guide →</p>
+  </a></li>
+ </ul>
+ <footer>
+  <p>Unofficial guides for Claude users. Both are designed to be WCAG 2.2 AA friendly and to work on phones. Video stills are from the BMad Code YouTube channel and are used to annotate the videos. BMad Method is a project of BMad Code, LLC; see <a href="https://github.com/bmad-code-org/BMAD-METHOD">the BMAD-METHOD repository</a>.</p>
+ </footer>
+</main>
+</body>
+</html>
